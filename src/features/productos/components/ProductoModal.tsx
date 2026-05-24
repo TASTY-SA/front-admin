@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import type { IProducto } from "../IProducto";
 import type { ICategoria } from "../../categoria/ICategoria";
 import type { IIngrediente } from "../../ingredientes/IIngredientes";
+import type { IUnidadMedida } from "../../unidadMedida/IUnidadMedida";
 
 interface Props {
   isOpen: boolean;
@@ -10,6 +11,7 @@ interface Props {
   productoParaEditar?: IProducto | null;
   categoriasDisponibles: ICategoria[];
   ingredientesDisponibles: IIngrediente[];
+  unidadesMedidaDisponibles: IUnidadMedida[];
   onAssignCategorias?: (ids: number[]) => void;
   onAssignIngredientes?: (ids: number[]) => void;
 }
@@ -21,6 +23,7 @@ export const ProductoModal = ({
   productoParaEditar,
   categoriasDisponibles,
   ingredientesDisponibles,
+  unidadesMedidaDisponibles,
   onAssignCategorias,
   onAssignIngredientes,
 }: Props) => {
@@ -31,6 +34,7 @@ export const ProductoModal = ({
   const [imagenUrl, setImagenUrl] = useState("");
   const [selectedCategorias, setSelectedCategorias] = useState<number[]>([]);
   const [selectedIngredientes, setSelectedIngredientes] = useState<number[]>([]);
+  const [selectedUnidadMedida, setSelectedUnidadMedida] = useState<number>(0);
 
   useEffect(() => {
     if (productoParaEditar) {
@@ -41,6 +45,7 @@ export const ProductoModal = ({
       setImagenUrl(productoParaEditar.imagen_url);
       setSelectedCategorias(productoParaEditar.categorias?.map(c => c.id!) ?? []);
       setSelectedIngredientes(productoParaEditar.ingredientes?.map(i => i.id!) ?? []);
+      setSelectedUnidadMedida(productoParaEditar.unidad_medida?.id ?? 0);
     } else {
       setNombre(""); setDescripcion(""); setPrecioBase(0);
       setStockCantidad(0); setImagenUrl("");
@@ -56,7 +61,7 @@ export const ProductoModal = ({
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     onSubmit(
-      { nombre, descripcion, precio_base: precioBase, stock_cantidad: stockCantidad, imagen_url: imagenUrl },
+      { nombre, descripcion, precio_base: precioBase, stock_cantidad: stockCantidad, imagen_url: imagenUrl, unidad_venta_id: selectedUnidadMedida || undefined },
       selectedCategorias,
       selectedIngredientes,
     );
@@ -100,14 +105,28 @@ export const ProductoModal = ({
                 <label className="block text-sm font-semibold text-gray-700 mb-1.5">Precio base ($)</label>
                 <input type="number" required min={0} value={precioBase}
                   onChange={e => setPrecioBase(Number(e.target.value))}
-                  className="w-full border border-1 border-[#0D4012] focus:bg-[#E5E4C1] bg-[#F4F3CF] rounded-xl px-4 py-2.5 text-sm" />
+                  className="w-50 border border-1 border-[#0D4012] focus:bg-[#E5E4C1] bg-[#F4F3CF] rounded-xl px-4 py-2.5 text-sm" />
               </div>
-              <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-1.5">Stock</label>
-                <input type="number" required min={0} value={stockCantidad}
-                  onChange={e => setStockCantidad(Number(e.target.value))}
-                  className="w-full border border-1 border-[#0D4012] focus:bg-[#E5E4C1] bg-[#F4F3CF] rounded-xl px-4 py-2.5 text-sm" />
-              </div>
+              <div className="flex flex-row gap-3 items-center justify-center">
+                  <div>
+                  <label className="block text-sm font-semibold text-gray-700 mb-1.5">Stock</label>
+                  <input type="number" required min={0} value={stockCantidad}
+                    onChange={e => setStockCantidad(Number(e.target.value))}
+                    className="w-25 border border-1 border-[#0D4012] focus:bg-[#E5E4C1] bg-[#F4F3CF] rounded-xl px-4 py-2.5 text-sm" />
+                  </div>
+                  <div>
+                    <label className=" block text-sm font-semibold text-gray-700 mb-1.5">Medida</label>
+                    <select required value={selectedUnidadMedida}
+                      onChange={e => setSelectedUnidadMedida(Number(e.target.value))}
+                      className="w-25 border border-1 border-[#0D4012] focus:bg-[#E5E4C1] bg-[#F4F3CF] rounded-xl px-4 py-2.5 text-sm">
+                      {unidadesMedidaDisponibles.map(unidad => (
+                        <option key={unidad.id} value={unidad.id}>
+                          {unidad.simbolo}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
             </div>
 
             {/* Categorías */}
@@ -161,7 +180,7 @@ export const ProductoModal = ({
               className="px-5 py-2 text-sm font-semibold text-black bg-gray-100 rounded-xl hover:bg-gray-200 transition">
               Cancelar
             </button>
-            <button type="submit"
+            <button type="submit" key="guardar"
               className="px-6 py-2 bg-[#47AA66] text-black font-semibold rounded-xl shadow-lg">
               Guardar
             </button>
