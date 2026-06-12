@@ -11,7 +11,7 @@ export const VistaPrincipal = () => {
 
     return (
         <div className="flex flex-row gap-5 h-full min-h-0">
-            <div className="py-5 bg-[#E5E4C1] flex flex-col h-full w-full rounded-2xl border-2 border-[#C9C8A6] custom-scrollbar">
+            <div className="py-5 bg-[#E5E4C1] flex flex-col h-full w-full rounded-2xl border-2 border-[#C9C8A6] custom-scrollbar shadow-md">
               <div className="px-5 pb-5 flex justify-between items-center gap-2 border-b-2 border-[#C9C8A6] w-full">
                 <div className="flex items-center gap-2">
                   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#006D35">
@@ -69,7 +69,7 @@ export const VistaPrincipal = () => {
               </div>
             </div>
             
-            <div className="py-5 bg-[#E5E4C1] flex flex-col h-full w-full rounded-2xl border-2 border-[#C9C8A6] custom-scrollbar">
+            <div className="py-5 bg-[#E5E4C1] flex flex-col h-full w-full rounded-2xl border-2 border-[#C9C8A6] custom-scrollbar shadow-md">
               <div className="px-5 pb-5 flex justify-between items-center gap-2 border-b-2 border-[#C9C8A6] w-full">
                 <div className="flex items-center gap-2">
                   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="#006D35">
@@ -112,8 +112,7 @@ export const VistaPrincipal = () => {
                                 <path d="M18.364 5.636l-12.728 12.728" />
                               </svg>
                           </button>
-                          <span>${pedido.total}</span>
-                          <BotonCambioEstado pedidoId={pedido.id} />
+                          <span className="text-lg">${pedido.total}</span>
                         </div>
                       </article>
                     </li>
@@ -122,7 +121,7 @@ export const VistaPrincipal = () => {
               </div>
             </div>
 
-            <div className="py-5 bg-[#E5E4C1] flex flex-col h-full w-full rounded-2xl border-2 border-[#C9C8A6] custom-scrollbar">
+            <div className="py-5 bg-[#E5E4C1] flex flex-col h-full w-full rounded-2xl border-2 border-[#C9C8A6] custom-scrollbar shadow-md">
               <div className="px-5 pb-5 flex justify-between items-center gap-2 border-b-2 border-[#C9C8A6] w-full">
                 <div className="flex items-center gap-2">
                   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="#006D35" stroke="#006D35" >
@@ -165,8 +164,7 @@ export const VistaPrincipal = () => {
                                 <path d="M18.364 5.636l-12.728 12.728" />
                               </svg>
                           </button>
-                          <span>${pedido.total}</span>
-                          <BotonCambioEstado pedidoId={pedido.id} />
+                          <span className="text-lg">${pedido.total}</span>
                         </div>
                       </article>
                     </li>
