@@ -2,6 +2,8 @@
 
 Este directorio contiene la interfaz de usuario web interactiva del sistema de gestión gastronómica, construida con React y diseñada para interactuar con la API del backend.
 
+[Video de explicacion proyecto](https://youtu.be/k3hljpUq8lQ)
+
 ## Tecnologías Utilizadas
 
 * React 19
